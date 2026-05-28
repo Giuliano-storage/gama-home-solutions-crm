@@ -17,6 +17,7 @@ Ya esta hecho:
 - Entidades custom de EspoCRM creadas con prefijo `Gama`.
 - Controladores REST para que EspoCRM exponga las entidades custom.
 - Documentacion de instalacion en `docs/setup.md`.
+- Guia rapida para abrir en Mac y iPhone en `docs/run-local.md`.
 
 Falta validar en cada Mac nueva:
 
@@ -75,6 +76,7 @@ custom/Espo/Custom/Resources/
 
 docs/
   setup.md
+  run-local.md
   gama-home-solutions.md
 ```
 

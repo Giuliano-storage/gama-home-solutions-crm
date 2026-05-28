@@ -2,6 +2,8 @@
 
 Nombre recomendado del repositorio: `gama-home-solutions-crm`.
 
+Guia rapida para correrlo en Mac y abrirlo desde iPhone: `docs/run-local.md`.
+
 ## Objetivo
 
 Esta aplicacion usa el frontend custom ubicado en `client/custom/gama-home-solutions` y entidades reales de EspoCRM definidas en `custom/Espo/Custom/Resources`.
