@@ -21,8 +21,13 @@ Options -Indexes
     RewriteCond %{ENV:REDIRECT_STATUS} !=200
     RewriteRule ^/?public/? - [F,L]
 
+    # Serve real static files before EspoCRM front-controller rewrites.
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [END]
+
     # Skip redirect for `client` dir.
-    RewriteRule ^client/ - [L]
+    RewriteRule ^client/ - [END]
 
     # Store base path.
     RewriteCond %{REQUEST_URI}::$1 ^(.*?/)(.*)::\2$

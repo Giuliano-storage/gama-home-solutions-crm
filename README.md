@@ -54,6 +54,8 @@ client/custom/gama-home-solutions/
   manifest.json
   icon.svg
 
+public/client/custom/gama-home-solutions -> client/custom/gama-home-solutions
+
 custom/Espo/Custom/Controllers/
   GamaClient.php
   GamaLead.php
@@ -251,6 +253,8 @@ Abre la app:
 ```text
 http://localhost:8080/client/custom/gama-home-solutions/index.html
 ```
+
+La ruta anterior se sirve desde EspoCRM mediante un enlace simbolico en `public/client/custom/gama-home-solutions`, apuntando al frontend real en `client/custom/gama-home-solutions`.
 
 Abre EspoCRM admin:
 

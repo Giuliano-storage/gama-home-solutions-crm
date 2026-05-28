@@ -213,7 +213,7 @@
     </div>
 
     <dialog class="modal" id="loginModal">
-        <form method="dialog" class="modal-card" id="loginForm">
+        <form method="post" class="modal-card" id="loginForm">
             <div class="modal-header">
                 <h2>Acceso EspoCRM</h2>
             </div>
@@ -229,7 +229,7 @@
     </dialog>
 
     <dialog class="modal" id="clientModal">
-        <form method="dialog" class="modal-card" id="clientForm">
+        <form method="post" class="modal-card" id="clientForm">
             <div class="modal-header">
                 <h2 id="clientModalTitle">Nuevo cliente</h2>
                 <button class="icon-button" type="button" data-action="close-modal" aria-label="Cerrar">×</button>
@@ -257,19 +257,19 @@
             </div>
             <div class="modal-actions">
                 <button class="secondary-action" type="button" data-action="close-modal">Cancelar</button>
-                <button class="primary-action" id="clientSubmitButton" value="default">Guardar cliente</button>
+                <button class="primary-action" id="clientSubmitButton" type="button" data-action="submit-client">Guardar cliente</button>
             </div>
         </form>
     </dialog>
 
     <dialog class="modal" id="jobModal">
-        <form method="dialog" class="modal-card" id="jobForm">
+        <form method="post" class="modal-card" id="jobForm">
             <div class="modal-header">
                 <h2>Nuevo trabajo</h2>
                 <button class="icon-button" type="button" data-action="close-modal" aria-label="Cerrar">×</button>
             </div>
             <div class="form-grid">
-                <label>Cliente<select name="client"></select></label>
+                <label>Cliente<select name="client" required></select></label>
                 <label>Servicio<select name="service"></select></label>
                 <label>Estado<select name="status">
                     <option>Pendiente</option>
@@ -284,19 +284,19 @@
             </div>
             <div class="modal-actions">
                 <button class="secondary-action" type="button" data-action="close-modal">Cancelar</button>
-                <button class="primary-action" value="default">Guardar</button>
+                <button class="primary-action" type="button" data-action="submit-job">Guardar</button>
             </div>
         </form>
     </dialog>
 
     <dialog class="modal" id="appointmentModal">
-        <form method="dialog" class="modal-card" id="appointmentForm">
+        <form method="post" class="modal-card" id="appointmentForm">
             <div class="modal-header">
                 <h2>Nueva cita</h2>
                 <button class="icon-button" type="button" data-action="close-modal" aria-label="Cerrar">×</button>
             </div>
             <div class="form-grid">
-                <label>Cliente<select name="client"></select></label>
+                <label>Cliente<select name="client" required></select></label>
                 <label>Tipo<select name="type">
                     <option>Estimado</option>
                     <option>Visita de trabajo</option>
@@ -308,13 +308,13 @@
             </div>
             <div class="modal-actions">
                 <button class="secondary-action" type="button" data-action="close-modal">Cancelar</button>
-                <button class="primary-action" value="default">Guardar</button>
+                <button class="primary-action" type="button" data-action="submit-appointment">Guardar</button>
             </div>
         </form>
     </dialog>
 
     <dialog class="modal" id="photoModal">
-        <form method="dialog" class="modal-card" id="photoForm">
+        <form method="post" class="modal-card" id="photoForm">
             <div class="modal-header">
                 <h2>Subir fotos</h2>
                 <button class="icon-button" type="button" data-action="close-modal" aria-label="Cerrar">×</button>

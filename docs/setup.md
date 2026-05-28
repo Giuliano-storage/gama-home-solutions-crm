@@ -311,6 +311,9 @@ client/custom/gama-home-solutions/
   manifest.json
   icon.svg
 
+public/client/custom/gama-home-solutions
+  -> enlace simbolico al frontend real en client/custom/gama-home-solutions
+
 custom/Espo/Custom/Resources/
   metadata/entityDefs/
   metadata/scopes/

@@ -68,6 +68,16 @@ let currentEstimate = {};
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
+function closeDialog(dialog) {
+    if (!dialog) return;
+
+    try {
+        if (dialog.open) dialog.close();
+    } catch {
+        dialog.removeAttribute('open');
+    }
+}
+
 function loadState() {
     return structuredClone(initialState);
 }
@@ -91,13 +101,41 @@ function clientName(id) {
     return state.clients.find(client => client.id === id)?.name || 'Cliente sin asignar';
 }
 
+function primaryValue(data, key) {
+    if (Array.isArray(data)) {
+        return (data.find(item => item.primary) || data[0] || {})[key] || '';
+    }
+
+    return data?.[key] || '';
+}
+
+function phoneForDisplay(record) {
+    return record.phoneNumber || primaryValue(record.phoneNumberData, 'phoneNumber');
+}
+
+function emailForDisplay(record) {
+    return record.emailAddress || primaryValue(record.emailAddressData, 'emailAddress');
+}
+
+function phoneForEspo(value) {
+    const raw = String(value || '').trim();
+    const digits = raw.replace(/\D/g, '');
+
+    if (!raw) return '';
+    if (raw.startsWith('+')) return `+${digits}`;
+    if (digits.length === 10) return `+1${digits}`;
+    if (digits.length === 11 && digits.startsWith('1')) return `+${digits}`;
+
+    return raw;
+}
+
 function normalizeClient(record) {
     return {
         id: record.id,
         name: record.name || '',
         status: record.status || 'Prospecto',
-        phone: record.phoneNumber || record.phoneNumberData?.phoneNumber || '',
-        email: record.emailAddress || record.emailAddressData?.emailAddress || '',
+        phone: phoneForDisplay(record),
+        email: emailForDisplay(record),
         address: record.addressStreet || record.address || '',
         source: record.source || 'Otro',
         notes: record.notes || '',
@@ -162,12 +200,20 @@ function clientPayloadFromForm(form) {
     return {
         name,
         status: form.get('status'),
-        phoneNumber: String(form.get('phone') || '').trim(),
+        phoneNumber: phoneForEspo(form.get('phone')),
         emailAddress: String(form.get('email') || '').trim(),
         addressStreet: address,
         source: form.get('source'),
         notes,
     };
+}
+
+function selectedClientId(form) {
+    return String(form.get('client') || '').trim();
+}
+
+function formReady(form) {
+    return !form.reportValidity || form.reportValidity();
 }
 
 function statusClass(value) {
@@ -599,12 +645,16 @@ function renderSettings() {
 }
 
 function renderForms() {
-    const clientOptions = state.clients.map(client => `<option value="${client.id}">${client.name}</option>`).join('');
+    const clientOptions = state.clients.length
+        ? state.clients.map(client => `<option value="${client.id}">${client.name}</option>`).join('')
+        : '<option value="">Primero crea un cliente</option>';
     const serviceOptions = services.map(service => `<option>${service}</option>`).join('');
 
     $('#jobForm select[name="client"]').innerHTML = clientOptions;
+    $('#jobForm select[name="client"]').disabled = !state.clients.length;
     $('#jobForm select[name="service"]').innerHTML = serviceOptions;
     $('#appointmentForm select[name="client"]').innerHTML = clientOptions;
+    $('#appointmentForm select[name="client"]').disabled = !state.clients.length;
 
     const today = new Date();
     const nextWeek = new Date(today);
@@ -684,8 +734,37 @@ async function loadBackendData() {
     render();
 }
 
+function friendlyApiMessage(error) {
+    let parsed = null;
+
+    try {
+        parsed = JSON.parse(error.message);
+    } catch {
+    }
+
+    const data = parsed?.messageTranslation?.data;
+
+    if (data?.field === 'phoneNumber' && data?.type === 'valid') {
+        return 'El telefono debe tener 10 digitos de EE.UU. o incluir codigo internacional. Ejemplo: 7869180076 o +17869180076.';
+    }
+
+    if (data?.field === 'client' && data?.type === 'required') {
+        return 'Selecciona un cliente antes de guardar.';
+    }
+
+    if (error.status === 401) {
+        return 'La sesion de EspoCRM expiro o las credenciales no son correctas. Inicia sesion otra vez.';
+    }
+
+    if (error.status === 404) {
+        return 'El endpoint no existe en EspoCRM. Ejecuta php clear_cache.php y php rebuild.php.';
+    }
+
+    return parsed?.message || error.message || 'Operacion no completada.';
+}
+
 function showApiError(error) {
-    state.apiError = error.message || 'Operacion no completada.';
+    state.apiError = friendlyApiMessage(error);
     window.alert(state.apiError);
 }
 
@@ -705,7 +784,7 @@ async function convertLead(id) {
         const created = await createClient({
             name: lead.name,
             status: 'Prospecto',
-            phoneNumber: lead.phone,
+            phoneNumber: phoneForEspo(lead.phone),
             source: lead.source,
             notes: `Convertido desde lead de ${lead.service}. Valor estimado: ${money(lead.value)}.`,
             contactHistory: `Lead convertido el ${new Date().toLocaleDateString('es-US')}`,
@@ -740,9 +819,10 @@ async function cycleLead(id) {
     }
 }
 
-async function submitClient(event) {
-    event.preventDefault();
-    const form = new FormData(event.currentTarget);
+async function submitClientForm(formElement) {
+    if (!formReady(formElement)) return;
+
+    const form = new FormData(formElement);
     const id = String(form.get('id') || '');
     const payload = clientPayloadFromForm(form);
 
@@ -767,12 +847,17 @@ async function submitClient(event) {
             state.selectedClientId = newClient.id;
         }
 
-        event.currentTarget.reset();
-        $('#clientModal').close();
+        formElement.reset();
+        closeDialog($('#clientModal'));
         setView('clients');
     } catch (error) {
         showApiError(error);
     }
+}
+
+async function submitClient(event) {
+    event.preventDefault();
+    await submitClientForm(event.currentTarget);
 }
 
 async function deleteClient(id) {
@@ -794,14 +879,22 @@ async function deleteClient(id) {
     }
 }
 
-async function submitJob(event) {
-    event.preventDefault();
-    const form = new FormData(event.currentTarget);
+async function submitJobForm(formElement) {
+    if (!formReady(formElement)) return;
+
+    const form = new FormData(formElement);
+    const clientId = selectedClientId(form);
+
+    if (!clientId) {
+        showApiError(new Error(JSON.stringify({messageTranslation: {data: {field: 'client', type: 'required'}}})));
+
+        return;
+    }
 
     try {
         const created = await createJob({
-            name: `${form.get('service')} - ${clientName(form.get('client'))}`,
-            clientId: form.get('client'),
+            name: `${form.get('service')} - ${clientName(clientId)}`,
+            clientId,
             service: form.get('service'),
             status: form.get('status'),
             startDate: form.get('startDate'),
@@ -812,21 +905,34 @@ async function submitJob(event) {
         });
 
         state.jobs.unshift(normalizeJob(created));
-        $('#jobModal').close();
+        closeDialog($('#jobModal'));
         setView('jobs');
     } catch (error) {
         showApiError(error);
     }
 }
 
-async function submitAppointment(event) {
+async function submitJob(event) {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
+    await submitJobForm(event.currentTarget);
+}
+
+async function submitAppointmentForm(formElement) {
+    if (!formReady(formElement)) return;
+
+    const form = new FormData(formElement);
+    const clientId = selectedClientId(form);
+
+    if (!clientId) {
+        showApiError(new Error(JSON.stringify({messageTranslation: {data: {field: 'client', type: 'required'}}})));
+
+        return;
+    }
 
     try {
         const created = await createAppointment({
-            name: `${form.get('type')} - ${clientName(form.get('client'))}`,
-            clientId: form.get('client'),
+            name: `${form.get('type')} - ${clientName(clientId)}`,
+            clientId,
             type: form.get('type'),
             date: form.get('date'),
             time: form.get('time'),
@@ -834,11 +940,16 @@ async function submitAppointment(event) {
         });
 
         state.appointments.unshift(normalizeAppointment(created));
-        $('#appointmentModal').close();
+        closeDialog($('#appointmentModal'));
         setView('calendar');
     } catch (error) {
         showApiError(error);
     }
+}
+
+async function submitAppointment(event) {
+    event.preventDefault();
+    await submitAppointmentForm(event.currentTarget);
 }
 
 function openPhotoModal(jobId) {
@@ -864,7 +975,7 @@ async function submitPhoto(event) {
         })));
 
         event.currentTarget.reset();
-        $('#photoModal').close();
+        closeDialog($('#photoModal'));
         await loadBackendData();
     } catch (error) {
         showApiError(error);
@@ -902,7 +1013,10 @@ function bindEvents() {
         if (action === 'open-client') openClientModal();
         if (action === 'open-job') $('#jobModal').showModal();
         if (action === 'open-appointment') $('#appointmentModal').showModal();
-        if (action === 'close-modal') event.target.closest('dialog')?.close();
+        if (action === 'close-modal') closeDialog(event.target.closest('dialog'));
+        if (action === 'submit-client') submitClientForm($('#clientForm'));
+        if (action === 'submit-job') submitJobForm($('#jobForm'));
+        if (action === 'submit-appointment') submitAppointmentForm($('#appointmentForm'));
         if (action === 'open-estimate') setView('estimates');
         if (action === 'toggle-mobile-more') $('#mobileMore').hidden ? openMobileMore() : closeMobileMore();
         if (action === 'close-mobile-more') closeMobileMore();
