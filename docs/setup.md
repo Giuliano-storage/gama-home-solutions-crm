@@ -185,6 +185,64 @@ GET /api/v1/GamaPhoto
 POST /api/v1/GamaPhoto
 ```
 
+## Probar endpoints con curl
+
+No uses `python3 -m http.server` para estas pruebas. Ese comando solo sirve HTML/CSS/JS y no ejecuta PHP, por lo que no existe `/api/v1`.
+
+Configura variables de prueba:
+
+```bash
+export ESPO_USER="espocrm"
+export ESPO_PASS="CAMBIA_ESTE_PASSWORD_LOCAL"
+export AUTH=$(printf "%s:%s" "$ESPO_USER" "$ESPO_PASS" | base64)
+export API="http://localhost:8080/api/v1"
+```
+
+Prueba login/API:
+
+```bash
+curl -i "$API/App/user" \
+  -H "Authorization: Basic $AUTH" \
+  -H "Espo-Authorization: $AUTH" \
+  -H "Espo-Authorization-By-Token: false"
+```
+
+Prueba clientes:
+
+```bash
+curl -i "$API/GamaClient" \
+  -H "Authorization: Basic $AUTH" \
+  -H "Espo-Authorization: $AUTH" \
+  -H "Espo-Authorization-By-Token: false"
+```
+
+```bash
+curl -i -X POST "$API/GamaClient" \
+  -H "Authorization: Basic $AUTH" \
+  -H "Espo-Authorization: $AUTH" \
+  -H "Espo-Authorization-By-Token: false" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Cliente Prueba","phone":"555-0100","emailAddress":"cliente@example.com","source":"Google","status":"Active"}'
+```
+
+Prueba trabajos:
+
+```bash
+curl -i "$API/GamaJob" \
+  -H "Authorization: Basic $AUTH" \
+  -H "Espo-Authorization: $AUTH" \
+  -H "Espo-Authorization-By-Token: false"
+```
+
+```bash
+curl -i -X POST "$API/GamaJob" \
+  -H "Authorization: Basic $AUTH" \
+  -H "Espo-Authorization: $AUTH" \
+  -H "Espo-Authorization-By-Token: false" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Trabajo Prueba","service":"drywall","status":"Pending","startDate":"2026-05-27"}'
+```
+
 ## Autenticacion y roles
 
 El login usa autenticacion Basic de EspoCRM contra `App/user`.
@@ -286,3 +344,25 @@ custom/Espo/Custom/Controllers/
 - La navegacion desktop y movil se mantiene.
 - No se cargan datos falsos nuevos.
 - Si no hay backend EspoCRM disponible, la app muestra login/error de API.
+
+## Estado actual del proyecto
+
+Hecho:
+
+- Frontend responsive custom para Gama Home Solutions.
+- Backend preparado con entidades `Gama*`.
+- `services/api.js` usa `/api/v1` como base REST.
+- Documentacion de instalacion y validacion agregada.
+
+Falta validar en cada ambiente:
+
+- Instalacion limpia de EspoCRM.
+- Credenciales reales del administrador.
+- Creacion real de registros en MySQL mediante `POST /api/v1/GamaClient` y `POST /api/v1/GamaJob`.
+- Permisos finales por roles dentro de EspoCRM.
+
+No hacer todavia:
+
+- No integrar Angi, pagos, SMS, Google ni Facebook.
+- No agregar nuevas pantallas.
+- No cambiar el diseno visual actual.

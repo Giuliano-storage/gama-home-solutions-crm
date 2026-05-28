@@ -1,98 +1,300 @@
-## EspoCRM
+# Gama Home Solutions CRM
 
-[![PHPStan level 8](https://img.shields.io/badge/PHPStan-level%208-brightgreen)](#espocrm)
+Repositorio recomendado: `gama-home-solutions-crm`.
 
-[EspoCRM](https://www.espocrm.com) is a free, open-source CRM platform designed to help organizations build and maintain strong customer relationships.
-It provides a wide range of tools to store, organize, and manage leads, contacts, sales opportunities, marketing campaigns,
-support cases, and more – all business information in a simple and intuitive interface.
+Aplicacion web responsive para Gama Home Solutions LLC, construida sobre EspoCRM para administrar clientes, leads, trabajos, estimados, calendario, finanzas basicas y fotos de proyectos desde Mac, Windows, tablet, iPhone y Android.
 
-![Screenshot](https://user-images.githubusercontent.com/1006792/226094559-995dfd2a-a18f-4619-a21b-79a4e671990a.png)
+Este proyecto no es solo una demo estatica: el objetivo actual es usar el backend real de EspoCRM, su API REST y una base de datos MySQL/MariaDB.
 
-### Architecture
+## Estado Actual Del Proyecto
 
-EspoCRM is a web application with a frontend designed as a single-page application and a REST API
-backend written in PHP.
+Ya esta hecho:
 
-### Demo
+- Frontend responsive en `client/custom/gama-home-solutions/`.
+- Navegacion con sidebar en desktop y menu inferior en movil.
+- Capa API separada en `client/custom/gama-home-solutions/services/api.js`.
+- Base REST configurada como `/api/v1`.
+- Entidades custom de EspoCRM creadas con prefijo `Gama`.
+- Controladores REST para que EspoCRM exponga las entidades custom.
+- Documentacion de instalacion en `docs/setup.md`.
 
-You can try the CRM on an online [demo](https://www.espocrm.com/demo/).
+Falta validar en cada Mac nueva:
 
-### Requirements
+- Que PHP, Composer, MySQL y Apache/httpd esten instalados.
+- Que EspoCRM termine la instalacion web sin pantalla en blanco.
+- Que `php clear_cache.php` y `php rebuild.php` corran sin errores.
+- Que `GET` y `POST` contra `GamaClient` y `GamaJob` guarden datos reales.
 
-* PHP 8.3 - 8.5;
-* MySQL 8.0 (and later), or MariaDB 10.3 (and later);
-* PostgreSQL 15 (and later).
+No debe hacerse todavia:
 
-For more information about server configuration, see [this article](https://docs.espocrm.com/administration/server-configuration/).
+- No agregar integracion con Angi.
+- No agregar pagos.
+- No agregar SMS.
+- No agregar Google ni Facebook.
+- No agregar nuevas pantallas.
+- No cambiar el diseno visual actual.
 
-### Download
+## Tecnologias Usadas
 
-[Download](https://www.espocrm.com/download/) the latest release from our website or from GitHub [releases](https://github.com/espocrm/espocrm/releases).
+- EspoCRM como backend CRM y API REST.
+- PHP para backend.
+- MySQL o MariaDB para base de datos.
+- Apache/httpd para servir EspoCRM.
+- HTML, CSS y JavaScript vanilla para la app custom.
+- API REST de EspoCRM bajo `/api/v1`.
 
-### Release notes
+## Estructura Del Proyecto
 
-Release notes are available at GitHub [releases](https://github.com/espocrm/espocrm/releases).
+```text
+client/custom/gama-home-solutions/
+  index.html
+  styles.css
+  app.js
+  services/api.js
+  manifest.json
+  icon.svg
 
-### Documentation
+custom/Espo/Custom/Controllers/
+  GamaClient.php
+  GamaLead.php
+  GamaJob.php
+  GamaEstimate.php
+  GamaAppointment.php
+  GamaExpense.php
+  GamaPhoto.php
 
-See the [documentation](https://docs.espocrm.com) for administrators, users and developers.
+custom/Espo/Custom/Resources/
+  metadata/entityDefs/
+  metadata/scopes/
+  metadata/clientDefs/
+  metadata/aclDefs/
+  layouts/
+  i18n/en_US/
 
-### Why EspoCRM?
+docs/
+  setup.md
+  gama-home-solutions.md
+```
 
-* Open-source transparency. EspoCRM's source code is open and accessible, so anyone can inspect it and see how data is being managed within the CRM.
-* Customization freedom. You can develop features, create custom entities, fields, relationships, buttons to make the system fit your specific needs. EspoCRM is more than a CRM – it's a platform for building custom business applications.
-* Clean user interface. EspoCRM offers an uncluttered, minimalist, and fast user interface, which is easy to navigate and has a short learning curve.
-* Straightforward REST API. It can be easily integrated with other applications using a REST API.
+## Entidades Custom
 
-### Who is EspoCRM for?
+EspoCRM debe reconocer estas entidades:
 
-* From startups, small & medium-sized businesses to larger organizations. A flexible, fully customizable solution that scales with your needs.
-* Developers & tech enthusiasts. You can extend functionalities, build extensions, and create custom integrations.
-* Anyone seeking a free or on-premise CRM.
+- `GamaClient`
+- `GamaLead`
+- `GamaJob`
+- `GamaEstimate`
+- `GamaAppointment`
+- `GamaExpense`
+- `GamaPhoto`
 
-### Installing stable version
+Relaciones principales:
 
-See installation instructions:
+- `GamaClient` tiene leads, trabajos, estimados y citas.
+- `GamaJob` tiene fotos, gastos y estimados.
 
-* [Manual installation](https://docs.espocrm.com/administration/installation/)
-* [Installation by script](https://docs.espocrm.com/administration/installation-by-script/)
-* [Installation with Docker](https://docs.espocrm.com/administration/docker/installation/)
-* [Installation with Traefik](https://docs.espocrm.com/administration/docker/traefik/)
+## Instalar En Mac
 
-### Bug reporting
+Instala Homebrew si no lo tienes:
 
-Create a [GitHub issue](https://github.com/espocrm/espocrm/issues/new/choose) or post on our [forum](https://forum.espocrm.com/forum/bug-reports).
+```bash
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+```
 
-### Development
+Instala dependencias:
 
-See the [developer documentation](https://docs.espocrm.com/development/).
+```bash
+brew install php composer mysql httpd
+brew services start mysql
+brew services start php
+brew services start httpd
+```
 
-We highly recommend using an IDE for development. The backend codebase adheres to SOLID principles, utilizes interfaces, static typing and generics. We recommend to start learning EspoCRM from the Dependency Injection article in the documentation.
+Instala dependencias PHP del proyecto:
 
-Metadata plays an integral role in the EspoCRM application. All possible parameters are described with a JSON Schema, meaning you will have autocompletion in the IDE. You can also find the full metadata reference in the documentation.
+```bash
+cd "/Users/giulianoalessandrinivillamediana/Documents/app personal"
+composer install
+```
 
-The frontend is an SPA built on a custom framework. It utilizes nested views and service DI, with the core partially written in TypeScript. Developers primarily work with existing form and field view implementations.
+## Configurar Base De Datos
 
-### Community & Support
+Entra a MySQL:
 
-If you have a question regarding some features, need help or customizations, want to get in touch with other EspoCRM users, or add a feature request, please use our [community forum](https://forum.espocrm.com/). We believe that using the forum to ask for help and share experience allows everyone in the community to contribute and use this knowledge later.
+```bash
+mysql -u root
+```
 
-### License
+Crea la base de datos y usuario local:
 
-EspoCRM is an open-source project licensed under [GNU AGPLv3](https://raw.githubusercontent.com/espocrm/espocrm/master/LICENSE.txt).
+```sql
+CREATE DATABASE espocrm_gama CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER 'espocrm'@'localhost' IDENTIFIED BY 'CAMBIA_ESTE_PASSWORD_LOCAL';
+GRANT ALL PRIVILEGES ON espocrm_gama.* TO 'espocrm'@'localhost';
+FLUSH PRIVILEGES;
+EXIT;
+```
 
-### Contributing
+## Configurar Apache/EspoCRM
 
-Before we can merge your pull request, you need to accept our CLA [here](https://github.com/espocrm/cla). See the [contributing guidelines](https://github.com/espocrm/espocrm/blob/master/.github/CONTRIBUTING.md).
+Apache debe servir la raiz del repositorio en:
 
-Branches:
+```text
+http://localhost:8080
+```
 
-* *fix* – upcoming maintenance release; minor fixes should be pushed to this branch;
-* *master* – develop branch; new features should be pushed to this branch;
-* *stable* – last stable release.
+El `DocumentRoot` debe apuntar a la carpeta del repo:
 
-### Language
+```text
+/Users/giulianoalessandrinivillamediana/Documents/app personal
+```
 
-If you want to improve existing translation or add a language that is not available yet, you can contribute on our [POEditor](https://poeditor.com/join/project/gLDKZtUF4i) project. See instructions [here](https://www.espocrm.com/blog/how-to-use-poeditor-to-translate-espocrm/). It may be reasonable to let us know about your intention to join the POEditor project by posting on our forum or via the contact form on our website.
+Tambien debe estar habilitado `AllowOverride All`, porque EspoCRM usa reglas de `.htaccess`.
 
-Changes on POEditor are usually merged to the GitHub repository before minor releases.
+Abre el instalador:
+
+```text
+http://localhost:8080/install/
+```
+
+Datos recomendados para instalacion local:
+
+```text
+Host: localhost
+Database Name: espocrm_gama
+Username: espocrm
+Password: CAMBIA_ESTE_PASSWORD_LOCAL
+```
+
+Despues de instalar, ejecuta rebuild/cache:
+
+```bash
+cd "/Users/giulianoalessandrinivillamediana/Documents/app personal"
+php clear_cache.php
+php rebuild.php
+```
+
+## Probar API Real
+
+No uses `python3 -m http.server` como backend. Ese comando solo sirve archivos estaticos del frontend; no ejecuta PHP, no levanta EspoCRM y no expone `/api/v1`.
+
+Primero define usuario y contrasena de EspoCRM:
+
+```bash
+export ESPO_USER="espocrm"
+export ESPO_PASS="CAMBIA_ESTE_PASSWORD_LOCAL"
+export AUTH=$(printf "%s:%s" "$ESPO_USER" "$ESPO_PASS" | base64)
+export API="http://localhost:8080/api/v1"
+```
+
+Prueba login/API:
+
+```bash
+curl -i "$API/App/user" \
+  -H "Authorization: Basic $AUTH" \
+  -H "Espo-Authorization: $AUTH" \
+  -H "Espo-Authorization-By-Token: false"
+```
+
+Prueba listar clientes:
+
+```bash
+curl -i "$API/GamaClient" \
+  -H "Authorization: Basic $AUTH" \
+  -H "Espo-Authorization: $AUTH" \
+  -H "Espo-Authorization-By-Token: false"
+```
+
+Prueba crear cliente:
+
+```bash
+curl -i -X POST "$API/GamaClient" \
+  -H "Authorization: Basic $AUTH" \
+  -H "Espo-Authorization: $AUTH" \
+  -H "Espo-Authorization-By-Token: false" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Cliente Prueba","phone":"555-0100","emailAddress":"cliente@example.com","source":"Google","status":"Active"}'
+```
+
+Prueba listar trabajos:
+
+```bash
+curl -i "$API/GamaJob" \
+  -H "Authorization: Basic $AUTH" \
+  -H "Espo-Authorization: $AUTH" \
+  -H "Espo-Authorization-By-Token: false"
+```
+
+Prueba crear trabajo:
+
+```bash
+curl -i -X POST "$API/GamaJob" \
+  -H "Authorization: Basic $AUTH" \
+  -H "Espo-Authorization: $AUTH" \
+  -H "Espo-Authorization-By-Token: false" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Trabajo Prueba","service":"drywall","status":"Pending","startDate":"2026-05-27"}'
+```
+
+## Abrir La App En Mac
+
+Enciende servicios:
+
+```bash
+brew services start mysql
+brew services start php
+brew services start httpd
+```
+
+Abre la app:
+
+```text
+http://localhost:8080/client/custom/gama-home-solutions/index.html
+```
+
+Abre EspoCRM admin:
+
+```text
+http://localhost:8080/
+```
+
+## Abrir La App En iPhone
+
+1. Conecta la Mac y el iPhone al mismo Wi-Fi.
+2. En la Mac ejecuta:
+
+```bash
+ipconfig getifaddr en0
+```
+
+3. En Safari del iPhone abre:
+
+```text
+http://TU_IP_LOCAL:8080/client/custom/gama-home-solutions/index.html
+```
+
+Ejemplo:
+
+```text
+http://192.168.1.25:8080/client/custom/gama-home-solutions/index.html
+```
+
+## Errores Esperados Y Soluciones
+
+`401 Unauthorized`: usuario o contrasena incorrectos, o headers de autenticacion incompletos. Vuelve a crear `AUTH` y prueba `GET /api/v1/App/user`.
+
+`404 Not Found` en `GamaClient` o `GamaJob`: EspoCRM no reconocio la entidad o falta el controlador. Ejecuta `php clear_cache.php` y `php rebuild.php`.
+
+Pantalla blanca en EspoCRM: faltan assets/transpilacion o cache. Ejecuta `composer install`, `npm install --ignore-scripts` si aplica, `node js/transpile.js`, `php clear_cache.php` y `php rebuild.php`.
+
+La app abre pero login falla: confirma que estas entrando por `http://localhost:8080/client/custom/gama-home-solutions/index.html`, no por un servidor estatico.
+
+No abre desde iPhone: confirma que Mac y iPhone estan en el mismo Wi-Fi, usa la IP de `ipconfig getifaddr en0` y revisa que Apache escuche en el puerto `8080`.
+
+## Siguiente Paso Recomendado
+
+Validar en una Mac limpia que los comandos de instalacion crean la base de datos, instalan EspoCRM, ejecutan rebuild/cache y permiten crear registros reales en `GamaClient` y `GamaJob` desde la app.
+
+## Licencia
+
+Este proyecto esta basado en EspoCRM, que usa licencia GNU AGPLv3. Mantener los avisos de licencia de EspoCRM al distribuir o publicar el codigo.
