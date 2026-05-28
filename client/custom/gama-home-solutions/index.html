@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0f766e">
+    <title>Gama Home Solutions CRM</title>
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" aria-label="Navegacion principal">
+            <div class="brand">
+                <div class="brand-mark" aria-hidden="true">G</div>
+                <div>
+                    <strong>Gama Home</strong>
+                    <span>Solutions LLC</span>
+                </div>
+            </div>
+
+            <nav class="nav-list" id="desktopNav"></nav>
+
+            <div class="sidebar-footer">
+                <button class="icon-button" data-action="toggle-theme" aria-label="Cambiar tema">
+                    <span aria-hidden="true">◐</span>
+                </button>
+                <button class="icon-button" data-action="reload-data" aria-label="Recargar datos de EspoCRM">
+                    <span aria-hidden="true">↺</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="workspace">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">Plataforma operativa</p>
+                    <h1 id="pageTitle">Dashboard</h1>
+                </div>
+                <div class="topbar-actions">
+                    <button class="secondary-action" data-action="open-estimate">Nuevo estimado</button>
+                    <button class="primary-action" data-action="open-job">Nuevo trabajo</button>
+                </div>
+            </header>
+
+            <section class="view is-active" id="view-dashboard" aria-labelledby="pageTitle">
+                <div class="metric-grid" id="metricGrid"></div>
+                <div class="dashboard-grid">
+                    <section class="panel span-7">
+                        <div class="panel-header">
+                            <h2>Trabajos activos</h2>
+                            <button class="ghost-action" data-nav="jobs">Ver todos</button>
+                        </div>
+                        <div class="job-board" id="activeJobs"></div>
+                    </section>
+                    <section class="panel span-5">
+                        <div class="panel-header">
+                            <h2>Citas próximas</h2>
+                            <button class="ghost-action" data-nav="calendar">Calendario</button>
+                        </div>
+                        <div class="timeline-list" id="upcomingAppointments"></div>
+                    </section>
+                    <section class="panel span-5">
+                        <div class="panel-header">
+                            <h2>Leads por fuente</h2>
+                            <button class="ghost-action" data-nav="leads">Leads</button>
+                        </div>
+                        <div class="source-chart" id="sourceChart"></div>
+                    </section>
+                    <section class="panel span-7">
+                        <div class="panel-header">
+                            <h2>Resumen financiero</h2>
+                            <button class="ghost-action" data-nav="finance">Finanzas</button>
+                        </div>
+                        <div class="finance-strip" id="financeSummary"></div>
+                    </section>
+                </div>
+            </section>
+
+            <section class="view" id="view-clients">
+                <div class="tool-row">
+                    <label class="search-box">
+                        <span aria-hidden="true">⌕</span>
+                        <input id="clientSearch" type="search" placeholder="Buscar cliente, telefono o direccion">
+                    </label>
+                    <select id="clientStatusFilter" aria-label="Filtrar clientes por estado">
+                        <option value="all">Todos los estados</option>
+                        <option value="Activo">Activo</option>
+                        <option value="Prospecto">Prospecto</option>
+                        <option value="VIP">VIP</option>
+                        <option value="Inactivo">Inactivo</option>
+                    </select>
+                    <button class="primary-action" data-action="open-client">Nuevo cliente</button>
+                </div>
+                <div class="split-layout">
+                    <section class="panel">
+                        <div class="panel-header">
+                            <h2>Clientes</h2>
+                            <span class="count-pill" id="clientCount">0</span>
+                        </div>
+                        <div class="record-list" id="clientList"></div>
+                    </section>
+                    <aside class="panel detail-panel" id="clientProfile"></aside>
+                </div>
+            </section>
+
+            <section class="view" id="view-leads">
+                <div class="kanban" id="leadBoard"></div>
+            </section>
+
+            <section class="view" id="view-jobs">
+                <div class="tool-row">
+                    <select id="jobStatusFilter" aria-label="Filtrar trabajos por estado">
+                        <option value="all">Todos los estados</option>
+                        <option value="Pendiente">Pendiente</option>
+                        <option value="En progreso">En progreso</option>
+                        <option value="Completado">Completado</option>
+                        <option value="Cancelado">Cancelado</option>
+                    </select>
+                    <button class="primary-action" data-action="open-job">Crear trabajo</button>
+                </div>
+                <div class="project-grid" id="projectGrid"></div>
+            </section>
+
+            <section class="view" id="view-estimates">
+                <div class="estimate-layout">
+                    <section class="panel">
+                        <div class="panel-header">
+                            <h2>Crear presupuesto</h2>
+                            <button class="ghost-action" data-action="clear-estimate">Limpiar</button>
+                        </div>
+                        <form class="estimate-form" id="estimateForm">
+                            <label>Cliente<input name="client" required></label>
+                            <label>Servicio<select name="service"></select></label>
+                            <label>Mano de obra<input name="labor" type="number" min="0" step="25" value="0"></label>
+                            <label>Materiales<input name="materials" type="number" min="0" step="25" value="0"></label>
+                            <label>Square feet<input name="squareFeet" type="number" min="0" step="1" value="0"></label>
+                            <label>Margen de ganancia %<input name="margin" type="number" min="0" max="100" step="1" value="0"></label>
+                            <label>Tax %<input name="tax" type="number" min="0" max="15" step="0.1" value="0"></label>
+                            <label>Deposito<input name="deposit" type="number" min="0" step="25" value="0"></label>
+                            <label class="wide">Notas<textarea name="notes"></textarea></label>
+                        </form>
+                    </section>
+                    <section class="panel estimate-preview" id="estimatePreview"></section>
+                </div>
+            </section>
+
+            <section class="view" id="view-gallery">
+                <div class="gallery-grid" id="galleryGrid"></div>
+            </section>
+
+            <section class="view" id="view-calendar">
+                <div class="calendar-toolbar">
+                    <div class="segmented" role="tablist" aria-label="Vista de calendario">
+                        <button class="is-active" data-calendar-view="day">Dia</button>
+                        <button data-calendar-view="week">Semana</button>
+                        <button data-calendar-view="month">Mes</button>
+                    </div>
+                    <button class="primary-action" data-action="open-appointment">Nueva cita</button>
+                </div>
+                <div class="calendar-shell" id="calendarShell"></div>
+            </section>
+
+            <section class="view" id="view-finance">
+                <div class="finance-dashboard" id="financeDashboard"></div>
+            </section>
+
+            <section class="view" id="view-settings">
+                <div class="settings-grid">
+                    <section class="panel">
+                        <div class="panel-header"><h2>Empresa</h2></div>
+                        <form class="settings-form" id="companyForm">
+                            <label>Nombre<input name="name"></label>
+                            <label>Telefono<input name="phone"></label>
+                            <label>Email<input name="email"></label>
+                            <label>Direccion<textarea name="address"></textarea></label>
+                            <label>Logo / iniciales<input name="logoText" maxlength="8"></label>
+                        </form>
+                    </section>
+                    <section class="panel">
+                        <div class="panel-header"><h2>Servicios y precios base</h2></div>
+                        <div class="price-list" id="priceList"></div>
+                    </section>
+                    <section class="panel">
+                        <div class="panel-header"><h2>Usuarios</h2></div>
+                        <div class="user-list" id="userList"></div>
+                    </section>
+                    <section class="panel">
+                        <div class="panel-header"><h2>Preferencias</h2></div>
+                        <label class="switch-row">
+                            <span>Tema oscuro</span>
+                            <input type="checkbox" id="darkModeToggle">
+                        </label>
+                    </section>
+                </div>
+            </section>
+        </main>
+
+        <nav class="bottom-nav" id="mobileNav" aria-label="Navegacion movil"></nav>
+
+        <div class="mobile-more" id="mobileMore" hidden>
+            <button class="mobile-more-backdrop" data-action="close-mobile-more" aria-label="Cerrar menu"></button>
+            <section class="mobile-more-panel" aria-label="Mas secciones">
+                <div class="mobile-more-handle" aria-hidden="true"></div>
+                <div class="panel-header">
+                    <h2>Mas secciones</h2>
+                    <button class="icon-button" data-action="close-mobile-more" aria-label="Cerrar menu">×</button>
+                </div>
+                <nav class="mobile-more-nav" id="mobileMoreNav"></nav>
+            </section>
+        </div>
+    </div>
+
+    <dialog class="modal" id="loginModal">
+        <form method="dialog" class="modal-card" id="loginForm">
+            <div class="modal-header">
+                <h2>Acceso EspoCRM</h2>
+            </div>
+            <div class="form-grid">
+                <label>Usuario<input name="username" autocomplete="username" required></label>
+                <label>Contraseña<input name="password" type="password" autocomplete="current-password" required></label>
+            </div>
+            <p class="auth-message" id="authMessage">Inicia sesion para cargar datos reales del backend.</p>
+            <div class="modal-actions">
+                <button class="primary-action" value="default">Entrar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="modal" id="clientModal">
+        <form method="dialog" class="modal-card" id="clientForm">
+            <div class="modal-header">
+                <h2 id="clientModalTitle">Nuevo cliente</h2>
+                <button class="icon-button" type="button" data-action="close-modal" aria-label="Cerrar">×</button>
+            </div>
+            <input name="id" type="hidden">
+            <div class="form-grid">
+                <label>Nombre<input name="name" required placeholder="Nombre completo"></label>
+                <label>Estado<select name="status">
+                    <option>Activo</option>
+                    <option>Prospecto</option>
+                    <option>VIP</option>
+                    <option>Inactivo</option>
+                </select></label>
+                <label>Telefono<input name="phone" type="tel" required placeholder="(732) 555-0000"></label>
+                <label>Email<input name="email" type="email" placeholder="cliente@email.com"></label>
+                <label class="wide">Direccion<input name="address" placeholder="Direccion del cliente"></label>
+                <label>Fuente<select name="source">
+                    <option>Angi</option>
+                    <option>Google</option>
+                    <option>Referido</option>
+                    <option>Facebook</option>
+                    <option>Otro</option>
+                </select></label>
+                <label class="wide">Notas internas<textarea name="notes" placeholder="Detalles importantes, preferencias, proximo paso"></textarea></label>
+            </div>
+            <div class="modal-actions">
+                <button class="secondary-action" type="button" data-action="close-modal">Cancelar</button>
+                <button class="primary-action" id="clientSubmitButton" value="default">Guardar cliente</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="modal" id="jobModal">
+        <form method="dialog" class="modal-card" id="jobForm">
+            <div class="modal-header">
+                <h2>Nuevo trabajo</h2>
+                <button class="icon-button" type="button" data-action="close-modal" aria-label="Cerrar">×</button>
+            </div>
+            <div class="form-grid">
+                <label>Cliente<select name="client"></select></label>
+                <label>Servicio<select name="service"></select></label>
+                <label>Estado<select name="status">
+                    <option>Pendiente</option>
+                    <option>En progreso</option>
+                    <option>Completado</option>
+                    <option>Cancelado</option>
+                </select></label>
+                <label>Inicio<input name="startDate" type="date" required></label>
+                <label>Fin estimado<input name="endDate" type="date" required></label>
+                <label>Presupuesto<input name="budget" type="number" min="0" step="50" value="2500"></label>
+                <label class="wide">Notas<textarea name="notes"></textarea></label>
+            </div>
+            <div class="modal-actions">
+                <button class="secondary-action" type="button" data-action="close-modal">Cancelar</button>
+                <button class="primary-action" value="default">Guardar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="modal" id="appointmentModal">
+        <form method="dialog" class="modal-card" id="appointmentForm">
+            <div class="modal-header">
+                <h2>Nueva cita</h2>
+                <button class="icon-button" type="button" data-action="close-modal" aria-label="Cerrar">×</button>
+            </div>
+            <div class="form-grid">
+                <label>Cliente<select name="client"></select></label>
+                <label>Tipo<select name="type">
+                    <option>Estimado</option>
+                    <option>Visita de trabajo</option>
+                    <option>Recordatorio</option>
+                </select></label>
+                <label>Fecha<input name="date" type="date" required></label>
+                <label>Hora<input name="time" type="time" required></label>
+                <label class="wide">Notas<textarea name="notes"></textarea></label>
+            </div>
+            <div class="modal-actions">
+                <button class="secondary-action" type="button" data-action="close-modal">Cancelar</button>
+                <button class="primary-action" value="default">Guardar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="modal" id="photoModal">
+        <form method="dialog" class="modal-card" id="photoForm">
+            <div class="modal-header">
+                <h2>Subir fotos</h2>
+                <button class="icon-button" type="button" data-action="close-modal" aria-label="Cerrar">×</button>
+            </div>
+            <input name="jobId" type="hidden">
+            <div class="form-grid">
+                <label>Etapa<select name="stage">
+                    <option>Antes</option>
+                    <option>Durante</option>
+                    <option>Después</option>
+                </select></label>
+                <label class="wide">Fotos<input name="photos" type="file" accept="image/*" multiple required></label>
+                <label class="wide">Notas<textarea name="notes" placeholder="Descripcion opcional de las fotos"></textarea></label>
+            </div>
+            <div class="modal-actions">
+                <button class="secondary-action" type="button" data-action="close-modal">Cancelar</button>
+                <button class="primary-action" value="default">Subir fotos</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="./app.js" type="module"></script>
+</body>
+</html>

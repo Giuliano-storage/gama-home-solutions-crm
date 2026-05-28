@@ -1,0 +1,18 @@
+{
+    "labels": {"Create GamaEstimate": "Create Estimate"},
+    "fields": {
+        "name": "Name",
+        "status": "Status",
+        "service": "Service",
+        "labor": "Labor",
+        "materials": "Materials",
+        "squareFeet": "Square Feet",
+        "marginPercent": "Profit Margin %",
+        "taxPercent": "Tax %",
+        "deposit": "Deposit",
+        "total": "Total",
+        "notes": "Notes",
+        "client": "Client",
+        "job": "Job"
+    }
+}

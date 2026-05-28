@@ -1,0 +1,20 @@
+{
+    "scopeNames": {
+        "GamaClient": "Client",
+        "GamaLead": "Lead",
+        "GamaJob": "Job",
+        "GamaEstimate": "Estimate",
+        "GamaAppointment": "Appointment",
+        "GamaExpense": "Expense",
+        "GamaPhoto": "Photo"
+    },
+    "scopeNamesPlural": {
+        "GamaClient": "Clients",
+        "GamaLead": "Leads",
+        "GamaJob": "Jobs",
+        "GamaEstimate": "Estimates",
+        "GamaAppointment": "Appointments",
+        "GamaExpense": "Expenses",
+        "GamaPhoto": "Photos"
+    }
+}

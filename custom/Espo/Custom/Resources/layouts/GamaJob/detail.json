@@ -1,0 +1,13 @@
+[
+    {
+        "label": "",
+        "rows": [
+            [{"name": "name"}, {"name": "status"}],
+            [{"name": "client"}, {"name": "service"}],
+            [{"name": "startDate"}, {"name": "endDate"}],
+            [{"name": "budget"}, {"name": "paid"}],
+            [{"name": "assignedUser"}, false],
+            [{"name": "notes", "fullWidth": true}]
+        ]
+    }
+]

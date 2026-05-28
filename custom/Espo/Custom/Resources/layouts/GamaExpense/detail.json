@@ -1,0 +1,11 @@
+[
+    {
+        "label": "",
+        "rows": [
+            [{"name": "name"}, {"name": "amount"}],
+            [{"name": "category"}, {"name": "date"}],
+            [{"name": "job"}, false],
+            [{"name": "notes", "fullWidth": true}]
+        ]
+    }
+]

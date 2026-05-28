@@ -1,3 +1,5 @@
 *
 !.gitignore
 !modules
+!gama-home-solutions
+!gama-home-solutions/**

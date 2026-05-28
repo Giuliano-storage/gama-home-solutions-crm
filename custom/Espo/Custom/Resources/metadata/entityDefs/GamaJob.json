@@ -1,0 +1,47 @@
+{
+    "fields": {
+        "name": {"type": "varchar", "required": true, "maxLength": 180},
+        "status": {
+            "type": "enum",
+            "options": ["Pendiente", "En progreso", "Completado", "Cancelado"],
+            "default": "Pendiente",
+            "displayAsLabel": true,
+            "style": {"Pendiente": "warning", "En progreso": "primary", "Completado": "success", "Cancelado": "danger"}
+        },
+        "service": {
+            "type": "enum",
+            "options": ["Drywall", "Flooring", "Pintura", "Puertas", "Ventanas", "Baños", "Handyman general"]
+        },
+        "startDate": {"type": "date"},
+        "endDate": {"type": "date"},
+        "budget": {"type": "currency", "min": 0},
+        "paid": {"type": "currency", "min": 0},
+        "notes": {"type": "text"},
+        "client": {"type": "link", "required": true},
+        "assignedUser": {"type": "link", "view": "views/fields/assigned-user"},
+        "teams": {"type": "linkMultiple", "view": "views/fields/teams"},
+        "createdAt": {"type": "datetime", "readOnly": true},
+        "modifiedAt": {"type": "datetime", "readOnly": true},
+        "createdBy": {"type": "link", "readOnly": true, "view": "views/fields/user"},
+        "modifiedBy": {"type": "link", "readOnly": true, "view": "views/fields/user"}
+    },
+    "links": {
+        "client": {"type": "belongsTo", "entity": "GamaClient", "foreign": "jobs"},
+        "photos": {"type": "hasMany", "entity": "GamaPhoto", "foreign": "job"},
+        "expenses": {"type": "hasMany", "entity": "GamaExpense", "foreign": "job"},
+        "estimates": {"type": "hasMany", "entity": "GamaEstimate", "foreign": "job"},
+        "assignedUser": {"type": "belongsTo", "entity": "User"},
+        "teams": {"type": "hasMany", "entity": "Team", "relationName": "entityTeam", "layoutRelationshipsDisabled": true},
+        "createdBy": {"type": "belongsTo", "entity": "User"},
+        "modifiedBy": {"type": "belongsTo", "entity": "User"}
+    },
+    "collection": {
+        "orderBy": "startDate",
+        "order": "desc",
+        "textFilterFields": ["name", "service", "notes"]
+    },
+    "indexes": {
+        "status": {"columns": ["status", "deleted"]},
+        "startDate": {"columns": ["startDate", "deleted"]}
+    }
+}

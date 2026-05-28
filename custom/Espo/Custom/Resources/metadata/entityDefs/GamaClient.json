@@ -1,0 +1,52 @@
+{
+    "fields": {
+        "name": {"type": "varchar", "required": true, "maxLength": 160},
+        "status": {
+            "type": "enum",
+            "options": ["Activo", "Prospecto", "VIP", "Inactivo"],
+            "default": "Prospecto",
+            "displayAsLabel": true,
+            "style": {"Activo": "success", "Prospecto": "info", "VIP": "warning", "Inactivo": "info"}
+        },
+        "phoneNumber": {"type": "phone", "typeList": ["Mobile", "Office", "Home", "Other"], "defaultType": "Mobile"},
+        "emailAddress": {"type": "email"},
+        "address": {"type": "address"},
+        "addressStreet": {"type": "text", "maxLength": 255, "dbType": "varchar"},
+        "addressCity": {"type": "varchar"},
+        "addressState": {"type": "varchar"},
+        "addressCountry": {"type": "varchar"},
+        "addressPostalCode": {"type": "varchar"},
+        "source": {
+            "type": "enum",
+            "options": ["Angi", "Google", "Referido", "Facebook", "Otro"],
+            "default": "Otro"
+        },
+        "notes": {"type": "text"},
+        "contactHistory": {"type": "text"},
+        "assignedUser": {"type": "link", "view": "views/fields/assigned-user"},
+        "teams": {"type": "linkMultiple", "view": "views/fields/teams"},
+        "createdAt": {"type": "datetime", "readOnly": true},
+        "modifiedAt": {"type": "datetime", "readOnly": true},
+        "createdBy": {"type": "link", "readOnly": true, "view": "views/fields/user"},
+        "modifiedBy": {"type": "link", "readOnly": true, "view": "views/fields/user"}
+    },
+    "links": {
+        "assignedUser": {"type": "belongsTo", "entity": "User"},
+        "teams": {"type": "hasMany", "entity": "Team", "relationName": "entityTeam", "layoutRelationshipsDisabled": true},
+        "createdBy": {"type": "belongsTo", "entity": "User"},
+        "modifiedBy": {"type": "belongsTo", "entity": "User"},
+        "leads": {"type": "hasMany", "entity": "GamaLead", "foreign": "client"},
+        "jobs": {"type": "hasMany", "entity": "GamaJob", "foreign": "client"},
+        "estimates": {"type": "hasMany", "entity": "GamaEstimate", "foreign": "client"},
+        "appointments": {"type": "hasMany", "entity": "GamaAppointment", "foreign": "client"}
+    },
+    "collection": {
+        "orderBy": "createdAt",
+        "order": "desc",
+        "textFilterFields": ["name", "phoneNumber", "emailAddress", "addressStreet"]
+    },
+    "indexes": {
+        "source": {"columns": ["source", "deleted"]},
+        "status": {"columns": ["status", "deleted"]}
+    }
+}

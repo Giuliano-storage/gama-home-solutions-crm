@@ -1,0 +1,33 @@
+{
+    "fields": {
+        "name": {"type": "varchar", "required": true, "maxLength": 180},
+        "type": {
+            "type": "enum",
+            "options": ["Estimado", "Visita de trabajo", "Recordatorio"],
+            "default": "Estimado"
+        },
+        "date": {"type": "date", "required": true},
+        "time": {"type": "varchar", "maxLength": 5},
+        "notes": {"type": "text"},
+        "client": {"type": "link", "required": true},
+        "assignedUser": {"type": "link", "view": "views/fields/assigned-user"},
+        "createdAt": {"type": "datetime", "readOnly": true},
+        "modifiedAt": {"type": "datetime", "readOnly": true},
+        "createdBy": {"type": "link", "readOnly": true, "view": "views/fields/user"},
+        "modifiedBy": {"type": "link", "readOnly": true, "view": "views/fields/user"}
+    },
+    "links": {
+        "client": {"type": "belongsTo", "entity": "GamaClient", "foreign": "appointments"},
+        "assignedUser": {"type": "belongsTo", "entity": "User"},
+        "createdBy": {"type": "belongsTo", "entity": "User"},
+        "modifiedBy": {"type": "belongsTo", "entity": "User"}
+    },
+    "collection": {
+        "orderBy": "date",
+        "order": "asc",
+        "textFilterFields": ["name", "type", "notes"]
+    },
+    "indexes": {
+        "date": {"columns": ["date", "deleted"]}
+    }
+}

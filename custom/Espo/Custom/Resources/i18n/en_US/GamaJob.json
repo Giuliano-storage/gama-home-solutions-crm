@@ -1,0 +1,17 @@
+{
+    "labels": {"Create GamaJob": "Create Job"},
+    "fields": {
+        "name": "Name",
+        "status": "Status",
+        "service": "Service",
+        "startDate": "Start Date",
+        "endDate": "Estimated End Date",
+        "budget": "Budget",
+        "paid": "Paid",
+        "notes": "Job Notes",
+        "client": "Client",
+        "photos": "Photos",
+        "expenses": "Expenses",
+        "estimates": "Estimates"
+    }
+}

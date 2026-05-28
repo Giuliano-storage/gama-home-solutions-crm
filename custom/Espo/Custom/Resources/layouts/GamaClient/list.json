@@ -1,0 +1,7 @@
+[
+    {"name": "name", "link": true},
+    {"name": "status", "width": 12},
+    {"name": "phoneNumber", "width": 16},
+    {"name": "emailAddress", "width": 20},
+    {"name": "source", "width": 12}
+]

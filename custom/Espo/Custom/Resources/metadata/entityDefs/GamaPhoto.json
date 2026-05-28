@@ -1,0 +1,30 @@
+{
+    "fields": {
+        "name": {"type": "varchar", "required": true, "maxLength": 180},
+        "stage": {
+            "type": "enum",
+            "options": ["Antes", "Durante", "Después"],
+            "default": "Antes",
+            "displayAsLabel": true,
+            "style": {"Antes": "info", "Durante": "primary", "Después": "success"}
+        },
+        "image": {"type": "attachment"},
+        "thumbnail": {"type": "attachment"},
+        "notes": {"type": "text"},
+        "job": {"type": "link", "required": true},
+        "createdAt": {"type": "datetime", "readOnly": true},
+        "modifiedAt": {"type": "datetime", "readOnly": true},
+        "createdBy": {"type": "link", "readOnly": true, "view": "views/fields/user"},
+        "modifiedBy": {"type": "link", "readOnly": true, "view": "views/fields/user"}
+    },
+    "links": {
+        "job": {"type": "belongsTo", "entity": "GamaJob", "foreign": "photos"},
+        "createdBy": {"type": "belongsTo", "entity": "User"},
+        "modifiedBy": {"type": "belongsTo", "entity": "User"}
+    },
+    "collection": {
+        "orderBy": "createdAt",
+        "order": "desc",
+        "textFilterFields": ["name", "stage", "notes"]
+    }
+}

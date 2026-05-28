@@ -1,0 +1,7 @@
+[
+    {"name": "name", "link": true},
+    {"name": "amount", "width": 14},
+    {"name": "category", "width": 14},
+    {"name": "date", "width": 12},
+    {"name": "job", "width": 20}
+]

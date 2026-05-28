@@ -1,0 +1,11 @@
+[
+    {
+        "label": "",
+        "rows": [
+            [{"name": "name"}, {"name": "type"}],
+            [{"name": "client"}, {"name": "assignedUser"}],
+            [{"name": "date"}, {"name": "time"}],
+            [{"name": "notes", "fullWidth": true}]
+        ]
+    }
+]

@@ -1,0 +1,12 @@
+[
+    {
+        "label": "",
+        "rows": [
+            [{"name": "name"}, {"name": "stage"}],
+            [{"name": "job"}, false],
+            [{"name": "image", "fullWidth": true}],
+            [{"name": "thumbnail", "fullWidth": true}],
+            [{"name": "notes", "fullWidth": true}]
+        ]
+    }
+]

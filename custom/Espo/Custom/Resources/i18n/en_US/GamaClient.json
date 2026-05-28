@@ -1,0 +1,20 @@
+{
+    "labels": {"Create GamaClient": "Create Client"},
+    "fields": {
+        "name": "Name",
+        "status": "Status",
+        "phoneNumber": "Phone",
+        "emailAddress": "Email",
+        "address": "Address",
+        "source": "Source",
+        "notes": "Internal Notes",
+        "contactHistory": "Contact History",
+        "leads": "Leads",
+        "jobs": "Jobs",
+        "estimates": "Estimates",
+        "appointments": "Appointments"
+    },
+    "options": {
+        "status": {"Activo": "Active", "Prospecto": "Prospect", "VIP": "VIP", "Inactivo": "Inactive"}
+    }
+}

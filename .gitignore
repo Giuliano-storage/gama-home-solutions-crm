@@ -14,6 +14,10 @@
 /npm-debug.log
 /test.php
 /main.html
+.DS_Store
+*.swp
+*.swo
+*~
 
 /tests/unit/testData/cache/*
 !/tests/unit/testData/cache/.data
@@ -24,6 +28,10 @@
 /custom/Espo/Custom/*
 /custom/Espo/Modules/*
 !/custom/Espo/Custom/.htaccess
+!/custom/Espo/Custom/Controllers/
+!/custom/Espo/Custom/Controllers/**
+!/custom/Espo/Custom/Resources/
+!/custom/Espo/Custom/Resources/**
 !/custom/Espo/Modules/.htaccess
 /install/config.php
 

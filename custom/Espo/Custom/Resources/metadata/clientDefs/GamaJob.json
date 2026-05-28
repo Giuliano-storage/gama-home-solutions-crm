@@ -1,0 +1,6 @@
+{
+    "color": "#0f766e",
+    "iconClass": "fas fa-briefcase",
+    "filterList": ["all"],
+    "kanbanViewMode": true
+}

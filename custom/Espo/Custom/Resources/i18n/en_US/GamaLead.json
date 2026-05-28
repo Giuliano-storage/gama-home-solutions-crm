@@ -1,0 +1,14 @@
+{
+    "labels": {"Create GamaLead": "Create Lead"},
+    "fields": {
+        "name": "Name",
+        "status": "Status",
+        "source": "Source",
+        "phoneNumber": "Phone",
+        "emailAddress": "Email",
+        "service": "Service",
+        "estimatedValue": "Estimated Value",
+        "notes": "Notes",
+        "client": "Client"
+    }
+}

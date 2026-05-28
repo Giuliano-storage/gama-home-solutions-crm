@@ -1,0 +1,11 @@
+{
+    "labels": {"Create GamaAppointment": "Create Appointment"},
+    "fields": {
+        "name": "Name",
+        "type": "Type",
+        "date": "Date",
+        "time": "Time",
+        "notes": "Notes",
+        "client": "Client"
+    }
+}

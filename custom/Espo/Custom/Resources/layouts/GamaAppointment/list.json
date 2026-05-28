@@ -1,0 +1,7 @@
+[
+    {"name": "name", "link": true},
+    {"name": "type", "width": 16},
+    {"name": "date", "width": 12},
+    {"name": "time", "width": 10},
+    {"name": "client", "width": 18}
+]

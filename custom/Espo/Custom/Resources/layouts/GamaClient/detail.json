@@ -1,0 +1,13 @@
+[
+    {
+        "label": "",
+        "rows": [
+            [{"name": "name"}, {"name": "status"}],
+            [{"name": "phoneNumber"}, {"name": "emailAddress"}],
+            [{"name": "address", "fullWidth": true}],
+            [{"name": "source"}, {"name": "assignedUser"}],
+            [{"name": "notes", "fullWidth": true}],
+            [{"name": "contactHistory", "fullWidth": true}]
+        ]
+    }
+]

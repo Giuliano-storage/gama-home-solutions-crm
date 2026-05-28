@@ -1,0 +1,9 @@
+[
+    {"name": "name", "link": true},
+    {"name": "status", "width": 14},
+    {"name": "service", "width": 16},
+    {"name": "client", "width": 18},
+    {"name": "startDate", "width": 12},
+    {"name": "endDate", "width": 12},
+    {"name": "budget", "width": 12}
+]

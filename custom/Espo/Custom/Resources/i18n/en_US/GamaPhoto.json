@@ -1,0 +1,11 @@
+{
+    "labels": {"Create GamaPhoto": "Create Photo"},
+    "fields": {
+        "name": "Name",
+        "stage": "Stage",
+        "image": "Image",
+        "thumbnail": "Thumbnail",
+        "notes": "Notes",
+        "job": "Job"
+    }
+}

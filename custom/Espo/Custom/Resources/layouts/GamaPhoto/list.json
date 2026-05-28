@@ -1,0 +1,6 @@
+[
+    {"name": "name", "link": true},
+    {"name": "stage", "width": 14},
+    {"name": "job", "width": 20},
+    {"name": "createdAt", "width": 16}
+]

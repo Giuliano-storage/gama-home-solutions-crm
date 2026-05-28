@@ -1,0 +1,43 @@
+{
+    "fields": {
+        "name": {"type": "varchar", "required": true, "maxLength": 180},
+        "status": {
+            "type": "enum",
+            "options": ["Borrador", "Enviado", "Aprobado", "Rechazado"],
+            "default": "Borrador",
+            "displayAsLabel": true,
+            "style": {"Borrador": "info", "Enviado": "primary", "Aprobado": "success", "Rechazado": "danger"}
+        },
+        "service": {
+            "type": "enum",
+            "options": ["Drywall", "Flooring", "Pintura", "Puertas", "Ventanas", "Baños", "Handyman general"]
+        },
+        "labor": {"type": "currency", "min": 0},
+        "materials": {"type": "currency", "min": 0},
+        "squareFeet": {"type": "float", "min": 0},
+        "marginPercent": {"type": "float", "min": 0},
+        "taxPercent": {"type": "float", "min": 0},
+        "deposit": {"type": "currency", "min": 0},
+        "total": {"type": "currency", "min": 0},
+        "notes": {"type": "text"},
+        "client": {"type": "link", "required": true},
+        "job": {"type": "link"},
+        "assignedUser": {"type": "link", "view": "views/fields/assigned-user"},
+        "createdAt": {"type": "datetime", "readOnly": true},
+        "modifiedAt": {"type": "datetime", "readOnly": true},
+        "createdBy": {"type": "link", "readOnly": true, "view": "views/fields/user"},
+        "modifiedBy": {"type": "link", "readOnly": true, "view": "views/fields/user"}
+    },
+    "links": {
+        "client": {"type": "belongsTo", "entity": "GamaClient", "foreign": "estimates"},
+        "job": {"type": "belongsTo", "entity": "GamaJob", "foreign": "estimates"},
+        "assignedUser": {"type": "belongsTo", "entity": "User"},
+        "createdBy": {"type": "belongsTo", "entity": "User"},
+        "modifiedBy": {"type": "belongsTo", "entity": "User"}
+    },
+    "collection": {
+        "orderBy": "createdAt",
+        "order": "desc",
+        "textFilterFields": ["name", "service", "notes"]
+    }
+}

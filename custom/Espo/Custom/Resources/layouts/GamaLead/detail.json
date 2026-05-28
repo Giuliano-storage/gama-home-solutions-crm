@@ -1,0 +1,12 @@
+[
+    {
+        "label": "",
+        "rows": [
+            [{"name": "name"}, {"name": "status"}],
+            [{"name": "source"}, {"name": "service"}],
+            [{"name": "phoneNumber"}, {"name": "emailAddress"}],
+            [{"name": "estimatedValue"}, {"name": "client"}],
+            [{"name": "notes", "fullWidth": true}]
+        ]
+    }
+]

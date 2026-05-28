@@ -1,0 +1,14 @@
+[
+    {
+        "label": "",
+        "rows": [
+            [{"name": "name"}, {"name": "status"}],
+            [{"name": "client"}, {"name": "job"}],
+            [{"name": "service"}, {"name": "squareFeet"}],
+            [{"name": "labor"}, {"name": "materials"}],
+            [{"name": "marginPercent"}, {"name": "taxPercent"}],
+            [{"name": "deposit"}, {"name": "total"}],
+            [{"name": "notes", "fullWidth": true}]
+        ]
+    }
+]

@@ -1,0 +1,11 @@
+{
+    "labels": {"Create GamaExpense": "Create Expense"},
+    "fields": {
+        "name": "Name",
+        "amount": "Amount",
+        "category": "Category",
+        "date": "Date",
+        "notes": "Notes",
+        "job": "Job"
+    }
+}

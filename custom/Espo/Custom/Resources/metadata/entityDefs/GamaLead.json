@@ -1,0 +1,48 @@
+{
+    "fields": {
+        "name": {"type": "varchar", "required": true, "maxLength": 160},
+        "status": {
+            "type": "enum",
+            "options": ["Nuevo", "Contactado", "Estimado enviado", "Aprobado", "Perdido"],
+            "default": "Nuevo",
+            "displayAsLabel": true,
+            "style": {"Nuevo": "warning", "Contactado": "primary", "Estimado enviado": "info", "Aprobado": "success", "Perdido": "danger"}
+        },
+        "source": {
+            "type": "enum",
+            "options": ["Angi", "Google", "Referido", "Facebook", "Otro"],
+            "default": "Otro"
+        },
+        "phoneNumber": {"type": "phone", "typeList": ["Mobile", "Office", "Home", "Other"], "defaultType": "Mobile"},
+        "emailAddress": {"type": "email"},
+        "service": {
+            "type": "enum",
+            "options": ["Drywall", "Flooring", "Pintura", "Puertas", "Ventanas", "Baños", "Handyman general"]
+        },
+        "estimatedValue": {"type": "currency", "min": 0},
+        "notes": {"type": "text"},
+        "client": {"type": "link"},
+        "assignedUser": {"type": "link", "view": "views/fields/assigned-user"},
+        "teams": {"type": "linkMultiple", "view": "views/fields/teams"},
+        "createdAt": {"type": "datetime", "readOnly": true},
+        "modifiedAt": {"type": "datetime", "readOnly": true},
+        "createdBy": {"type": "link", "readOnly": true, "view": "views/fields/user"},
+        "modifiedBy": {"type": "link", "readOnly": true, "view": "views/fields/user"}
+    },
+    "links": {
+        "client": {"type": "belongsTo", "entity": "GamaClient", "foreign": "leads"},
+        "assignedUser": {"type": "belongsTo", "entity": "User"},
+        "teams": {"type": "hasMany", "entity": "Team", "relationName": "entityTeam", "layoutRelationshipsDisabled": true},
+        "createdBy": {"type": "belongsTo", "entity": "User"},
+        "modifiedBy": {"type": "belongsTo", "entity": "User"}
+    },
+    "collection": {
+        "orderBy": "createdAt",
+        "order": "desc",
+        "textFilterFields": ["name", "phoneNumber", "emailAddress"]
+    },
+    "indexes": {
+        "status": {"columns": ["status", "deleted"]},
+        "source": {"columns": ["source", "deleted"]}
+    }
+}

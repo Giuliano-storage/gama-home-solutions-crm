@@ -1,0 +1,8 @@
+[
+    {"name": "name", "link": true},
+    {"name": "status", "width": 16},
+    {"name": "source", "width": 12},
+    {"name": "service", "width": 18},
+    {"name": "estimatedValue", "width": 14},
+    {"name": "client", "width": 18}
+]
